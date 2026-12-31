@@ -1,13 +1,13 @@
-import datetime, json, os, pathlib, shutil, socket, subprocess, sys, time
+import datetime, json, os, pathlib, random, shutil, socket, subprocess, sys, time
 import requests
 
-# IPv4 solo (evita timeouts en GitHub Actions)
 _old = socket.getaddrinfo
 socket.getaddrinfo = lambda *a, **k: [r for r in _old(*a, **k) if r[0] == socket.AF_INET]
 
 MODELO = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
-UA = {"User-Agent": "expediente-abierto/1.0"}
+UA = {"User-Agent": "todo-absurdo/1.0"}
 CANAL, OUT = pathlib.Path(os.getenv("CANAL", "canal")), pathlib.Path("public")
+
 LUGARES = ["nevado", "montana", "bosque", "linde", "campamento", "oceano", "isla", "playa", "desierto", "rio",
            "selva", "volcan", "cueva", "mina", "ciudad", "ciudad-europa", "ciudad-latina", "calle", "barrio",
            "carretera", "avion", "metro", "biblioteca", "museo", "templo", "teatro", "hospital", "laboratorio",
@@ -26,7 +26,14 @@ EDADES = ["nino", "joven", "mayor", "anciano"]
 ILUMINACION = ["terror", "dramatica", "noir", "contraluz", "suave"]
 LUCES = ["linterna", "parpadeo", "relampago", "apagon", "emergencia"]
 EXPRESIONES = ["miedo", "sorpresa", "sospecha", "triste", "serio", "pensativo", "cansado", "enojado", "alivio"]
-VOZ = {"proveedor": "edge", "voz": "es-ES-AlvaroNeural", "velocidad": "+0%"}
+VOZ = {"proveedor": "edge", "voz": "es-ES-AlvaroNeural", "velocidad": "+18%"}
+PALABRAS_RANDOM = ["patata", "lavadora", "piano", "semáforo", "tenedor", "escoba", "calcetín", "microondas",
+                   "paraguas", "flamenco", "aspiradora", "gamba", "almohada", "bombilla", "sardina", "helado",
+                   "cactus", "jirafa", "enchufe", "nevera", "cuchara", "tobogán", "pingüino", "ascensor"]
+
+# Efectos de glitch/deformación disponibles en Morfeo (se aplican como capas y transiciones raras)
+GLITCHES = ["fundido", "glitch", "corte", "pixelado", "temblor", "invertir"]
+DEFORMACIONES = ["pixelado", "temblor", "glitch", "estiron", "aplastado"]
 
 
 def lineas(nombre):
@@ -39,72 +46,74 @@ def elegir_tema():
     for tema in lineas("temas.txt"):
         if tema in hechos:
             continue
-        r = requests.get("https://es.wikipedia.org/w/api.php", headers=UA, timeout=30, params={
-            "action": "query", "prop": "extracts", "explaintext": 1,
-            "redirects": 1, "titles": tema, "format": "json"})
-        r.raise_for_status()
-        texto = next(iter(r.json()["query"]["pages"].values())).get("extract", "")
-        if len(texto) > 1500:
-            return tema, texto[:12000]
-        print("Sin artículo suficiente:", tema)
+        # Los temas son historias locales absurdas; no hace falta Wikipedia
+        return tema, tema + ". " + tema
     sys.exit("No quedan temas: añade más a temas.txt")
 
 
 def pedir_guion(texto, numero):
-    prompt = f"""Eres El Archivero, narrador de la cuenta de TikTok "Expediente Abierto".
-Hablas en español de España, seco y concreto, con ironía fría. Tuteas al espectador.
-Prohibidas las frases hechas ("prepárate", "no vas a creer").
-Escribe el expediente número {numero}: 12 a 16 frases, 45 a 60 segundos. Cada frase, máximo 12 palabras.
-Usa SOLO hechos del texto. No inventes nombres, fechas ni diálogos. Si algo es teoría o leyenda, dilo.
-Solo sucesos reales documentados. Si el tema es ficción o una leyenda sin hecho real, pon "real": false.
-Sin gore y con respeto a las víctimas. La primera frase dura menos de 10 palabras y es el detalle
-más impactante y concreto: tiene que frenar a quien está pasando vídeos. Cuéntalo como el tráiler
-de una película: presente, frases cortas y tensión creciente.
-Estructura de suspense:
-1. Gancho: una contradicción imposible pero cierta. Nada de presentaciones ni fechas.
-2. Cada 3 o 4 frases abre una incógnita nueva antes de cerrar la anterior.
-3. Alterna frases muy cortas. Usa "pero" y "hasta que" para girar la historia.
-4. A mitad, una pregunta directa al espectador que le obligue a elegir una teoría.
-5. La penúltima frase es el dato más perturbador; la última deja una duda que sigue abierta de verdad.
-No prometas nada que el texto no cumpla.
-En 3 frases clave pon un "rotulo" de 1 a 3 palabras en mayúsculas; en el resto, vacío.
+    random_word = random.choice(PALABRAS_RANDOM)
+    random_word2 = random.choice(PALABRAS_RANDOM)
+    prompt = f"""Eres un narrador completamente desquiciado del canal de YouTube Shorts "Todo Absurdo".
+Hablas en español de España, GRITANDO como un loco, pero se te entiende perfectamente.
+Cada frase es una exageración absurda. La historia tiene lógica interna aunque todo esté deformado.
 
-Casi todas las frases deben tener "quien". Usa "varias": true cuando haya un grupo.
-Para cada frase elige el lugar 3D que mejor la ilustre, solo de esta lista: {", ".join(LUGARES)}.
-No cambies de lugar en cada frase: repítelo mientras la historia siga allí.
-REPARTO: define una sola vez a las personas de la historia (máximo 4), con ropa acorde a su época y oficio.
-Cada escena debe mostrar lo que dice la frase: quién aparece, qué hace y dónde.
+REGLAS:
+- 12 a 16 frases, 45 a 60 segundos. Cada frase, máximo 14 palabras.
+- PRIMERA frase: giro irónico que engancha (premisa absurda concreta). Nada de presentaciones ni fechas.
+- ÚLTIMA frase: giro irónico final, inesperado pero coherente.
+- Palabras aleatorias: mete OBLIGATORIAMENTE "{random_word}" y "{random_word2}" en dos frases distintas,
+  de forma natural, como si el narrador las dijera sin querer.
+- TODO debe estar deformado/glitcheado: los personajes se estiran, se pixelan, se rompen, gritan.
+- Prohibido decir "plot twist", "gira la historia", "lo que no esperabas". El giro se cuenta, no se anuncia.
+- Sin gore, sin contenido sexual, sin insultos. La locura es cómica, no violenta.
+- Personajes: máximo 4. Todos con expresiones exageradas y acciones raras.
+- En 3 frases clave pon un "rotulo" de 1 a 3 palabras en MAYÚSCULAS; en el resto, vacío.
+
+ESTRUCTURA:
+1. Gancho: giro irónico absurdo inicial.
+2. Desarrollo: cada 3 o 4 frases, el absurdo se intensifica y todo se deforma más.
+3. Mitad: pregunta directa al espectador.
+4. Palabras aleatorias insertadas.
+5. Giro irónico final real (no anunciado).
+6. Cierre: duda absurda coherente.
+
+Para cada frase elige lugar 3D de: {", ".join(LUGARES)}. Repítelo mientras la historia siga allí.
+REPARTO: máximo 4 personajes.
 personaje: {", ".join(PERSONAJES)}
 atuendo: {", ".join(ATUENDOS)}
-edad: vacío (adulto) o {", ".join(EDADES)}
+edad: vacío o {", ".join(EDADES)}
 accion: vacío o {", ".join(ACCIONES)}
 iluminacion: {", ".join(ILUMINACION)}
 luz: vacío o {", ".join(LUCES)}
-expresion (ponla en casi todas las escenas con persona, y que vaya cambiando): {", ".join(EXPRESIONES)}
-Escribe para ser dicho en voz alta: comas y puntos suspensivos donde haya pausa.
-No inventes acciones que el texto no respalde: si no está claro qué hizo, deja accion vacía.
+expresion (casi todas las escenas): {", ".join(EXPRESIONES)}
+glitch (elige uno para casi todas las escenas, va cambiando): {", ".join(GLITCHES)}
+deformacion (elige una para la mayoría de escenas): {", ".join(DEFORMACIONES)}
+Casi todas las frases deben tener "quien". Usa "varias": true cuando haya grupo.
 
 Devuelve solo JSON:
 {{"reparto": [{{"id": "a", "personaje": "", "atuendo": "", "edad": ""}}],
-"frases": [{{"texto": "", "en": "traducción natural al inglés", "expresion": "", "lugar": "", "clima": "uno de {CLIMAS} o vacío", "quien": "id del reparto o vacío",
-"varias": false, "accion": "", "plano": "persona, rostro, terror-zoom o general", "sorpresa": false,
-"iluminacion": "", "luz": "", "rotulo": ""}}],
+"frases": [{{"texto": "", "en": "traducción natural al inglés", "expresion": "", "lugar": "",
+"clima": "uno de {CLIMAS} o vacío", "quien": "id del reparto o vacío", "varias": false,
+"accion": "", "plano": "persona, rostro, terror-zoom o general", "sorpresa": false,
+"iluminacion": "", "luz": "", "rotulo": "", "glitch": "", "deformacion": ""}}],
 "real": true,
-"descripcion": "intrigante, sin desvelar el final, con hashtags"}}
+"titulo": "título corto y absurdo para YouTube, máximo 60 caracteres",
+"descripcion": "descripción intrigante con hashtags #Shorts #Absurdo #Glitch"}}
 
-TEXTO:
+HISTORIA BASE:
 {texto}"""
     g = gemini(prompt)
     if not g.get("real"):
         return g
-    revision = gemini(f"""Comprueba este guion frase a frase contra el TEXTO.
-Corrige o elimina todo dato que el TEXTO no respalde o que exagere. Una teoría debe sonar a teoría.
+    revision = gemini(f"""Revisa este guion absurdo. Mantén el tono de locura, los glitches y los giros irónicos.
+Asegúrate de que las palabras aleatorias están insertadas y que el giro final es coherente.
 No añadas datos nuevos. Si cambias "texto", actualiza "en". Conserva el formato JSON y el resto de campos.
 
 GUION:
 {json.dumps(g, ensure_ascii=False)}
 
-TEXTO:
+HISTORIA BASE:
 {texto}""")
     if len(revision["frases"]) < 8 or not all(f.get("texto") for f in revision["frases"]) or not revision["descripcion"]:
         raise ValueError("Guion incompleto")
@@ -165,11 +174,14 @@ def escribir(g, numero, estilo, extras=True):
             escena["plano"] = "general"
 
         if extras:
-            escena["iluminacion"] = f["iluminacion"] if f.get("iluminacion") in ILUMINACION else "terror"
+            escena["iluminacion"] = f["iluminacion"] if f.get("iluminacion") in ILUMINACION else "dramatica"
             if f.get("luz") in LUCES:
                 escena["luz"] = f["luz"]
+            # Glitches y deformaciones siempre
+            escena["glitch"] = f["glitch"] if f.get("glitch") in GLITCHES else random.choice(GLITCHES)
+            escena["deformacion"] = f["deformacion"] if f.get("deformacion") in DEFORMACIONES else random.choice(DEFORMACIONES)
             if anterior and anterior != lugar:
-                escena["transicion"] = "fundido"
+                escena["transicion"] = random.choice(GLITCHES)
         if f.get("rotulo"):
             escena["rotulo"] = f["rotulo"]
             escena["rotuloEstilo"] = "expediente"
@@ -180,12 +192,14 @@ def escribir(g, numero, estilo, extras=True):
         anterior = lugar
         escenas.append(escena)
 
-    escenas.append({"type": "cta", "pide": "comenta", "palabra": "TEORIA",
-                    "say": f"Expediente {numero}, abierto. Comenta tu teoría."})
-    video = {"estilo": estilo, "fps": 30, "voice": VOZ, "music": "terror",
+    escenas.append({"type": "cta", "pide": "comenta", "palabra": "ABSURDO",
+                    "say": f"Expediente absurdo número {numero}. Comenta tu teoría más loca."})
+    video = {"estilo": estilo, "fps": 30, "voice": VOZ, "music": "ballad",
              "subtitulos": {"tipo": "terror", "y": 1300}, "scenes": escenas}
     if extras:
         video["nivel"] = "cine"
+        video["glitchGlobal"] = True
+        video["deformacionGlobal"] = random.choice(DEFORMACIONES)
     (CANAL / "guiones" / "expediente.mjs").write_text(
         "export default " + json.dumps(video, ensure_ascii=False, indent=2) + ";\n", "utf-8")
 
@@ -202,7 +216,7 @@ def main():
         g = guion(texto, numero)
         if g.get("real"):
             break
-        print("No es un suceso real, lo salto:", tema)
+        print("No es real, lo salto:", tema)
         pathlib.Path("usados.txt").write_text("\n".join(lineas("usados.txt") + [tema]) + "\n", "utf-8")
 
     for estilo, extras in (("terror", True), ("historia", True), ("terror", False)):
@@ -219,7 +233,12 @@ def main():
     OUT.mkdir(exist_ok=True)
     nombre = f"{datetime.datetime.now():%Y-%m-%d-%H%M}.mp4"
     shutil.copy(videos[-1], OUT / nombre)
-    meta = {"tema": tema, "archivo": nombre, "descripcion": g["descripcion"]}
+    meta = {
+        "tema": tema,
+        "archivo": nombre,
+        "titulo": g.get("titulo", "Expediente Absurdo"),
+        "descripcion": g["descripcion"]
+    }
     pathlib.Path("meta.json").write_text(json.dumps(meta, ensure_ascii=False), "utf-8")
     pathlib.Path("usados.txt").write_text("\n".join(lineas("usados.txt") + [tema]) + "\n", "utf-8")
 
