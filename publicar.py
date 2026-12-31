@@ -1,6 +1,5 @@
 import json, os, time, requests
 
-# --- Limpieza de variables de entorno (evita el error InvalidHeader por '\n') ---
 BUFFER_API_KEY = os.environ["BUFFER_API_KEY"].strip()
 BASE_URL = os.environ["BASE_URL"].strip()
 
@@ -38,7 +37,7 @@ canales = api(
     "query($i:ChannelsInput!){channels(input:$i){id service}}",
     {"i": {"organizationId": org}},
 )["channels"]
-canal = next(c["id"] for c in canales if c["service"] == "tiktok")
+canal = next(c["id"] for c in canales if c["service"] == "youtube")
 
 res = api(
     """mutation($i:CreatePostInput!){createPost(input:$i){
@@ -49,7 +48,16 @@ res = api(
         "schedulingType": "automatic",
         "mode": "shareNow",
         "assets": [{"video": {"url": url}}],
-        "metadata": {"tiktok": {"isAiGenerated": True}},
+        "metadata": {
+            "youtube": {
+                "title": meta.get("titulo", "Expediente Absurdo"),
+                "privacy": "public",
+                "categoryId": "23",
+                "isAiGenerated": True,
+                "madeForKids": False,
+                "notifySubscribers": True,
+            }
+        },
     }},
 )["createPost"]
 
