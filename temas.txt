@@ -1,211 +1,127 @@
-Incidente del paso Diátlov
-Mary Celeste
-Caso Taman Shud
-Colonia de Roanoke
-Epidemia de baile de 1518
-Manuscrito Voynich
-Señal Wow!
-D. B. Cooper
-Expedición Franklin
-Vuelo 571 de la Fuerza Aérea Uruguaya
-Desastre del Hindenburg
-Hundimiento del Titanic
-Accidente de Chernóbil
-Evento de Tunguska
-Vuelo 370 de Malaysia Airlines
-Amelia Earhart
-Percy Fawcett
-Fuga de Alcatraz de junio de 1962
-Asesino del Zodiaco
-Jack el Destripador
-Dalia Negra
-Desaparecidos del faro de las islas Flannan
-Gran Niebla de Londres
-Desastre del lago Nyos
-Gran inundación de melaza de Boston
-Erupción del Vesubio en el año 79
-Peste negra
-Caso Dreyfus
-Robo del tren de Glasgow
-Robo de la Mona Lisa
-Kaspar Hauser
-Máscara de Hierro
-Anastasia Nikoláyevna de Rusia
-Tutankamón
-Hombre de Tollund
-Ötzi
-Mecanismo de Anticitera
-Líneas de Nazca
-Isla de Pascua
-Naufragio del Essex
-Desastre del K2 de 2008
-Desastre del Everest de 1996
-Rescate de la cueva Tham Luang
-Derrumbe de la mina San José de 2010
-Apolo 13
-Accidente del transbordador espacial Challenger
-Incidente del equinoccio de otoño de 1983
-Gran incendio de Londres
-Incendio de la fábrica Triangle Shirtwaist
-Desastre de Bhopal
-Terremoto de Lisboa de 1755
-Erupción del Krakatoa de 1883
-Juicios de Salem
-Bestia de Gévaudan
-Niños lobo Amala y Kamala
-Operación Carne Picada
-Máquina Enigma
-Desastre de Aberfan
-Desastre de Seveso
-Accidente de Goiânia
-Accidente nuclear de Fukushima I
-Accidente de Three Mile Island
-Desastre de Kyshtym
-Explosión de Halifax
-Explosión de Texas City
-Desastre de la presa de Vajont
-Rotura de la presa de Tous
-Desastre de Ribadelago
-Desastre del camping de Los Alfaques
-Accidente de Los Rodeos
-Vuelo 447 de Air France
-Vuelo 9 de British Airways
-Vuelo 1549 de US Airways
-Vuelo 243 de Aloha Airlines
-Vuelo 123 de Japan Airlines
-Vuelo 143 de Air Canada
-Vuelo 232 de United Airlines
-Accidente del Concorde
-Accidente del transbordador espacial Columbia
-Apolo 1
-Soyuz 11
-Catástrofe de Nedelin
-Hundimiento del Lusitania
-Hundimiento del Wilhelm Gustloff
-Hundimiento del Estonia
-Hundimiento del Britannic
-Hundimiento del Andrea Doria
-Submarino Kursk
-USS Thresher
-USS Indianapolis
-Motín del Bounty
-Batavia (1628)
-Méduse
-Vasa
-Mary Rose
-Robert Falcon Scott
-Expedición Endurance
-Salomon August Andrée
-George Mallory
-Umberto Nobile
-Joshua Slocum
-Ambrose Bierce
-Jimmy Hoffa
-Michael Rockefeller
-Antoine de Saint-Exupéry
-Glenn Miller
-Agatha Christie
-Secuestro del bebé Lindbergh
-Lizzie Borden
-H. H. Holmes
-Unabomber
-Caso de los envenenamientos con Tylenol en Chicago
-Asalto al banco de Norrmalmstorg
-Experimento de la cárcel de Stanford
-Experimento de Milgram
-Proyecto MK Ultra
-Experimento Tuskegee
-Proyecto Manhattan
-Incidente de Roswell
-Luces de Phoenix
-Incidente del bosque de Rendlesham
-Incidente OVNI de Manises
-Luces de Marfa
-Luces de Hessdalen
-Bloop
-Fuego de San Telmo
-Rayo globular
-Combustión humana espontánea
-Lluvia de animales
-Evento Carrington
-Meteorito de Cheliábinsk
-Erupción del monte Tambora en 1815
-Erupción del monte Santa Helena en 1980
-Erupción del Monte Pelée de 1902
-Tragedia de Armero
-Terremoto de San Francisco de 1906
-Terremoto de Valdivia de 1960
-Terremoto del océano Índico de 2004
-Ciclón de Bhola
-Gran incendio de Chicago
-Incendio de Peshtigo
-Gripe de 1918
-Gran peste de Londres
-John Snow
-Mary Mallon
-Chicas del radio
-Desastre de Minamata
-Talidomida
-Gran Hambruna Irlandesa
-Dust Bowl
-Sitio de Leningrado
-Operación Valquiria
-Operación Fortitude
-Juan Pujol García
-Mata Hari
-Virginia Hall
-Cinco de Cambridge
-Telegrama Zimmermann
-Crisis de los misiles de Cuba
-Incidente del B-59
-Accidente nuclear de Palomares
-Incidente de Damasco
-Víktor Belenko
-Mathias Rust
-Muro de Berlín
-Hiro Onoda
-Juliane Koepcke
-Aron Ralston
-Joe Simpson
-Poon Lim
-José Salvador Alvarenga
-Alexander Selkirk
-Hugh Glass
-Phineas Gage
-Henrietta Lacks
-Caso Genie
-Victor de Aveyron
-Tarrare
-Joseph Merrick
-Gran Engaño de la Luna
-Hombre de Piltdown
-Han van Meegeren
-Frank Abagnale
-Victor Lustig
-Tichborne Claimant
-Princesa Caraboo
-Cifrado Beale
-Kryptos
-Disco de Festos
-Lineal A
-Rongorongo
-Piedra de Rosetta
-Manuscritos del Mar Muerto
-Guerreros de terracota
-Göbekli Tepe
-Stonehenge
-Machu Picchu
-Angkor Wat
-Petra
-Troya
-Tumba de Gengis Kan
-Cámara de Ámbar
-Tesoro de Oak Island
-Galeón San José
-Mina del holandés perdido
-Atentado contra Francisco Fernando de Austria
-Asesinato de John F. Kennedy
-Príncipes de la Torre
-Erzsébet Báthory
-Vlad III el Empalador
-Conspiración de la pólvora
+El hombre que compró una lavadora que lavaba dinero y se hizo millonario sin querer
+La mujer que habló con un semáforo y el semáforo le contestó en alemán
+El niño que se convirtió en patata por no comer verdura y luego ganó un premio Nobel de física
+El gato que aprendió a programar y ahora dirige una startup de tecnología canina
+El hombre que intentó venderle su sombra a un banco y el banco aceptó
+La mujer que se casó con un espejo y el espejo le pidió el divorcio
+El señor que se despertó siendo un armario y nadie se dio cuenta
+La familia que adoptó un pingüino como hijo y el pingüino se hizo abogado
+El hombre que fue a comprar pan y volvió con una montaña rusa
+La mujer que metió la cabeza en un microondas y vio el futuro (era gris)
+El policía que persiguió a un ladrón que era una silla de oficina
+El maestro que enseñó matemáticas a una piedra y la piedra aprobó con matrícula
+El hombre que se disfrazó de ascensor para no pagar el alquiler
+La anciana que tejió un jersey del tamaño de un estadio y el estadio se lo puso
+El niño que se tragó un silbato y ahora habla en código morse
+La mujer que encontró a Dios dentro de una nevera y Dios le pidió un vaso de agua
+El hombre que vendió su alma por un bocadillo de jamón y el diablo se arrepintió
+El perro que aprendió a leer y solo lee contratos de alquiler
+El profesor que corrigió un examen con los ojos cerrados y acertó todo
+El hombre que construyó una escalera al cielo y arriba había un bar
+La mujer que se convirtió en nube y empezó a llover solo los martes
+El niño que inventó una máquina de abrazos y la máquina lo abrazó hasta el infinito
+El hombre que fue al médico por un dolor de cabeza y el médico era un calcetín
+La mujer que se disfrazó de semáforo para controlar el tráfico
+El señor que despertó con 300 años y todavía tenía que ir a trabajar
+El hombre que cambió su nombre por "Error 404" y no lo encontraban
+La mujer que aprendió a tocar el piano con los pies y dio un concierto en el mar
+El niño que plantó un lápiz y creció un bosque de ideas
+El hombre que se metió en un cuadro y ahora vive en el Museo del Prado
+La mujer que cocinó una sopa tan buena que la ONU la declaró patrimonio
+El señor que compró una alfombra voladora en una tienda de segunda mano y le multaron por exceso de velocidad
+El hombre que se convirtió en reloj de pared y ahora todo el mundo depende de él
+La mujer que habló con una piedra durante 10 años y la piedra le pidió matrimonio
+El niño que se convirtió en globo y se fue volando hasta Marte
+El hombre que se inventó un idioma de una sola palabra y la ONU lo prohibió
+La mujer que se hizo pasar por una flor durante un año y nadie la regó
+El señor que compró una montaña rusa por internet y ahora tiene que mantenerla
+El hombre que se convirtió en semáforo rojo y ahora todos le obedecen
+La mujer que se metió en un libro y ahora es un personaje secundario
+El niño que se disfrazó de fantasma y los fantasmas de verdad le pidieron consejos
+El hombre que construyó una máquina de lluvia y ahora solo llueve los jueves
+La mujer que encontró un genio en una lata de atún y el genio solo le concedió un deseo: una lata de atún
+El señor que despertó con la cabeza de una patata y ahora es el líder de un partido político
+El hombre que se metió en un videojuego y ahora es un NPC que vende antigüedades
+La mujer que se disfrazó de silla y ahora es la silla favorita de todos
+El niño que se convirtió en helado y solo podía ser feliz en verano
+El hombre que se metió en un televisor y ahora presenta las noticias de madrugada
+La mujer que se convirtió en espejo y ahora la gente la mira por las mañanas
+El señor que se metió en una lavadora y salió con las ideas muy claras
+El hombre que se disfrazó de manta y ahora es la manta favorita de un perro
+La mujer que se convirtió en flor y ahora la riega su vecino todos los días
+El niño que se metió en un lápiz y ahora escribe las mejores novelas
+El hombre que se convirtió en ascensor y ahora sube y baja a la gente sin descanso
+La mujer que se metió en un reloj y ahora tiene que dar las horas en voz alta
+El señor que se convirtió en bombilla y ahora la gente depende de él
+El hombre que se metió en una caja de cartón y ahora es un refugio para los gatos
+La mujer que se convirtió en semáforo verde y ahora tiene prisa por todas partes
+El niño que se metió en un libro y ahora es un personaje muy popular
+El hombre que se convirtió en café y ahora la gente le tiene dependencia
+La mujer que se metió en una almohada y ahora la gente la abraza por la noche
+El señor que se convirtió en lluvia y ahora cae sobre la gente sin querer
+El hombre que se metió en un teléfono y ahora recibe todas las llamadas
+La mujer que se convirtió en pizza y ahora la gente la devora
+El niño que se metió en un balón y ahora juegan con él
+El hombre que se convirtió en guitarra y ahora la gente le rasguea
+La mujer que se metió en un cuadro y ahora la gente la admira
+El señor que se convirtió en noticia y ahora todo el mundo habla de él
+El hombre que se metió en un sombrero y ahora la gente lo lleva puesto
+La mujer que se convirtió en nube y ahora llueve sobre los tristes
+El niño que se metió en una escalera y ahora la gente sube y baja por él
+El hombre que se convirtió en paraguas y ahora la gente le da la vuelta
+La mujer que se metió en una cama y ahora la gente duerme sobre ella
+El señor que se convirtió en ventana y ahora la gente se asoma a él
+El hombre que se metió en una puerta y ahora la gente la abre y la cierra
+La mujer que se convirtió en silla y ahora la gente se sienta sobre ella
+El niño que se metió en una estantería y ahora la gente le quita libros
+El hombre que se convirtió en nevera y ahora la gente le abre y le cierra
+La mujer que se metió en una caldera y ahora la gente le tiene miedo
+El señor que se convirtió en bola de cristal y ahora la gente le pregunta cosas
+El hombre que se metió en una impresora y ahora imprime las mejores historias
+La mujer que se convirtió en televisor y ahora la gente la mira por las noches
+El niño que se metió en una cajonera y ahora la gente le guarda calcetines
+El hombre que se convirtió en reloj de pulsera y ahora la gente le mira cada 5 minutos
+La mujer que se metió en un perfume y ahora la gente la huele sin permiso
+El señor que se convirtió en una silla de ruedas y ahora la gente le empuja
+El hombre que se metió en una farola y ahora la gente le da las gracias por la luz
+La mujer que se convirtió en un taxidermista y ahora todos le tienen miedo
+El niño que se metió en una pecera y ahora los peces le cuentan secretos
+El hombre que se convirtió en una farmacia y ahora la gente le pide pastillas
+La mujer que se metió en un hospital y ahora la gente le pide ayuda
+El señor que se convirtió en una escuela y ahora la gente le pide aprender
+El hombre que se metió en una biblioteca y ahora la gente le pide libros
+La mujer que se convirtió en un museo y ahora la gente le pide arte
+El niño que se metió en un teatro y ahora la gente le pide aplausos
+El hombre que se convirtió en un cine y ahora la gente le pide películas
+La mujer que se metió en un restaurante y ahora la gente le pide comida
+El señor que se convirtió en una panadería y ahora la gente le pide pan
+El hombre que se metió en un supermercado y ahora la gente le pide ofertas
+La mujer que se convirtió en un banco y ahora la gente le pide dinero
+El niño que se metió en una peluquería y ahora la gente le pide cortes de pelo
+El hombre que se convirtió en una gasolinera y ahora la gente le pide gasolina
+La mujer que se metió en un aparcamiento y ahora la gente le pide sitio
+El señor que se convirtió en una autopista y ahora la gente le pide carriles
+El hombre que se metió en un avión y ahora la gente le pide volar
+La mujer que se convirtió en un tren y ahora la gente le pide puntualidad
+El niño que se metió en un barco y ahora la gente le pide navegar
+El hombre que se convirtió en un submarino y ahora la gente le pide profundidad
+La mujer que se metió en un cohete y ahora la gente le pide llegar a Marte
+El señor que se convirtió en un satélite y ahora la gente le pide cobertura
+El hombre que se metió en un telescopio y ahora la gente le pide ver las estrellas
+La mujer que se convirtió en un microscopio y ahora la gente le pide ver lo pequeño
+El niño que se metió en un telescopio y ahora la gente le pide ver lo grande
+El hombre que se convirtió en un termómetro y ahora la gente le pide la temperatura
+La mujer que se metió en un reloj y ahora la gente le pide la hora
+El señor que se convirtió en un calendario y ahora la gente le pide fechas
+El hombre que se metió en un diccionario y ahora la gente le pide definiciones
+La mujer que se convirtió en una enciclopedia y ahora la gente le pide sabiduría
+El niño que se metió en un mapa y ahora la gente le pide direcciones
+El hombre que se convirtió en una brújula y ahora la gente le pide orientación
+La mujer que se metió en un GPS y ahora la gente le pide rutas
+El señor que se convirtió en un mapa del tesoro y ahora la gente le pide tesoros
+El hombre que se metió en un libro de cocina y ahora la gente le pide recetas
+La mujer que se convirtió en un libro de autoayuda y ahora la gente le pide consejos
+El niño que se metió en un libro de cuentos y ahora la gente le pide historias
+El hombre que se convirtió en un cómic y ahora la gente le pide risas
+La mujer que se metió en una novela y ahora la gente le pide emociones
+El señor que se convirtió en una poesía
