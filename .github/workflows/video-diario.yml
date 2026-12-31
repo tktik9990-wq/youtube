@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       publicar:
-        description: "Subir a TikTok"
+        description: "Subir a YouTube"
         type: boolean
         default: true
 permissions: {contents: write, pages: write, id-token: write}
@@ -64,7 +64,7 @@ jobs:
         with: {path: public}
       - id: pages
         uses: actions/deploy-pages@v4
-      - name: Publicar en TikTok vía Buffer
+      - name: Publicar en YouTube vía Buffer
         run: pip install requests && python publicar.py
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
