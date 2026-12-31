@@ -1,0 +1,76 @@
+name: video-diario
+on:
+  schedule:
+    - cron: "0 11,18 * * *"   # 12:00 y 19:00 en España en invierno
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Subir a TikTok"
+        type: boolean
+        default: true
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: video-diario, cancel-in-progress: false}
+jobs:
+  render:            # en tu PC, con la tarjeta gráfica
+    runs-on: [self-hosted, windows]
+    timeout-minutes: 120
+    defaults:
+      run: {shell: cmd}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: "${{ github.ref_name }}"}
+      - name: Preparar Morfeo (solo instala la primera vez)
+        run: |
+          py -3.12 -m pip install -q requests || exit /b 1
+          if not exist "%USERPROFILE%\expediente\canal\node_modules\morfeo" (
+            if not exist "%USERPROFILE%\expediente" mkdir "%USERPROFILE%\expediente"
+            cd /d "%USERPROFILE%\expediente"
+            if exist canal rmdir /s /q canal
+            call npx --yes morfeo@7.6.2 nuevo canal
+            cd canal
+            call npm install morfeo@7.6.2
+            call npx morfeo instalar --whisper
+          )
+          if not exist "%USERPROFILE%\expediente\canal\node_modules\morfeo" exit /b 1
+          if exist "%USERPROFILE%\expediente\canal\salida" rmdir /s /q "%USERPROFILE%\expediente\canal\salida"
+          if exist public rmdir /s /q public
+      - name: Generar el vídeo
+        run: |
+          set "CANAL=%USERPROFILE%\expediente\canal"
+          py -3.12 generar.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            public/
+            meta.json
+            usados.txt
+
+  publicar:          # en GitHub
+    needs: render
+    if: github.event_name == 'schedule' || inputs.publicar
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.pages.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: "${{ github.ref_name }}"}
+      - uses: actions/download-artifact@v5
+        with: {name: video, path: .}
+      - uses: actions/upload-pages-artifact@v4
+        with: {path: public}
+      - id: pages
+        uses: actions/deploy-pages@v4
+      - name: Publicar en TikTok vía Buffer
+        run: pip install requests && python publicar.py
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BASE_URL: ${{ steps.pages.outputs.page_url }}
+      - name: Guardar tema usado
+        run: |
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add usados.txt
+          git diff --cached --quiet || (git commit -m "tema usado" && git push)
