@@ -1,7 +1,14 @@
-import json, os, time, requests
+import hashlib, json, os, time, requests
 
-BUFFER_API_KEY = os.environ["BUFFER_API_KEY"].strip()
+# Lee el secreto y quita espacios, comillas o un "Bearer " pegados por error
+BUFFER_API_KEY = os.environ["BUFFER_API_KEY"].strip().strip("\"'").strip()
+if BUFFER_API_KEY.lower().startswith("bearer "):
+    BUFFER_API_KEY = BUFFER_API_KEY[7:].strip()
 BASE_URL = os.environ["BASE_URL"].strip()
+
+# Huella para comparar con la de tu PC (no muestra la clave)
+print("huella:", len(BUFFER_API_KEY),
+      hashlib.sha256(BUFFER_API_KEY.encode()).hexdigest()[:8], flush=True)
 
 if "\n" in BUFFER_API_KEY or "\r" in BUFFER_API_KEY:
     raise SystemExit("BUFFER_API_KEY contiene un salto de línea tras strip()")
@@ -37,7 +44,9 @@ canales = api(
     "query($i:ChannelsInput!){channels(input:$i){id service}}",
     {"i": {"organizationId": org}},
 )["channels"]
-canal = next(c["id"] for c in canales if c["service"] == "youtube")
+canal = next((c["id"] for c in canales if c["service"] == "youtube"), None)
+if not canal:
+    raise SystemExit("No hay ningún canal de YouTube conectado en Buffer")
 
 res = api(
     """mutation($i:CreatePostInput!){createPost(input:$i){
