@@ -31,7 +31,6 @@ PALABRAS_RANDOM = ["patata", "lavadora", "piano", "semáforo", "tenedor", "escob
                    "paraguas", "flamenco", "aspiradora", "gamba", "almohada", "bombilla", "sardina", "helado",
                    "cactus", "jirafa", "enchufe", "nevera", "cuchara", "tobogán", "pingüino", "ascensor"]
 
-# Efectos de glitch/deformación disponibles en Morfeo (se aplican como capas y transiciones raras)
 GLITCHES = ["fundido", "glitch", "corte", "pixelado", "temblor", "invertir"]
 DEFORMACIONES = ["pixelado", "temblor", "glitch", "estiron", "aplastado"]
 
@@ -46,7 +45,6 @@ def elegir_tema():
     for tema in lineas("temas.txt"):
         if tema in hechos:
             continue
-        # Los temas son historias locales absurdas; no hace falta Wikipedia
         return tema, tema + ". " + tema
     sys.exit("No quedan temas: añade más a temas.txt")
 
@@ -177,7 +175,6 @@ def escribir(g, numero, estilo, extras=True):
             escena["iluminacion"] = f["iluminacion"] if f.get("iluminacion") in ILUMINACION else "dramatica"
             if f.get("luz") in LUCES:
                 escena["luz"] = f["luz"]
-            # Glitches y deformaciones siempre
             escena["glitch"] = f["glitch"] if f.get("glitch") in GLITCHES else random.choice(GLITCHES)
             escena["deformacion"] = f["deformacion"] if f.get("deformacion") in DEFORMACIONES else random.choice(DEFORMACIONES)
             if anterior and anterior != lugar:
